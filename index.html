@@ -33,11 +33,13 @@
   #hud button:hover { background: rgba(255,255,255,0.12); }
   #overlay {
     position: absolute; inset: 0; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; gap: 14px;
+    align-items: center; justify-content: safe center; gap: 14px;
+    overflow-y: auto;
     background: rgba(6,8,26,0.85); text-align: center; padding: 24px; color: #e8e6dc;
   }
+  #overlay > * { flex-shrink: 0; }
   #overlay h1 { margin: 0; line-height: 0; }
-  #logo { width: min(84vw, 380px); height: auto; display: block; overflow: visible; }
+  #logo { width: min(84vw, 36vh, 380px); height: auto; display: block; overflow: visible; }
   @keyframes lg-twinkle { 0%,100% { opacity: .4; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.18); } }
   #logo .spk { transform-box: fill-box; transform-origin: center; animation: lg-twinkle 2.6s ease-in-out infinite; }
   #logo .spk2 { animation-delay: 1.2s; }
@@ -243,7 +245,7 @@
     tx = p.clientX - r.left; ty = p.clientY - r.top;
   }
   wrap.addEventListener('mousemove', setPointer);
-  wrap.addEventListener('touchmove', e => { e.preventDefault(); setPointer(e); }, { passive: false });
+  cv.addEventListener('touchmove', e => { e.preventDefault(); setPointer(e); }, { passive: false });
   wrap.addEventListener('touchstart', setPointer, { passive: true });
   const keys = {};
   window.addEventListener('keydown', e => {
